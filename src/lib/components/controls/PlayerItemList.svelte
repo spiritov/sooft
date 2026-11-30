@@ -79,7 +79,7 @@
 					<div class=" relative bg-obs-background py-1 text-ctp-text">
 						{#if settings.current.enableFlags}
 							<!-- svelte-ignore a11y_consider_explicit_label -->
-							<a href="https://flagicons.lipis.dev/" target="_blank" class="absolute left-4 mt-0.5"
+							<a href="https://flagicons.lipis.dev/" target="_blank" class="absolute right-2 mt-0.5"
 								><span class="icon-[mdi--question-mark]"></span></a
 							>
 							<input
