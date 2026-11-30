@@ -19,6 +19,12 @@
 	let { item, sideKey, key }: Props = $props();
 	let playerEdit = $state(false);
 	let playerEditIndex = $state(0);
+
+	function updatePlayerOverlay(player: ControlsPlayerInfo) {
+		overlay.current[sideKey].avatarURL = player.avatarURL;
+		overlay.current[sideKey].flag = player.flag;
+		overlay.current[sideKey].tag = player.tag;
+	}
 </script>
 
 <div class="button-container">
@@ -29,6 +35,8 @@
 			onclick={() => {
 				// @ts-expect-error can index
 				overlay.current[sideKey][key] = value;
+				const player = players.current[i];
+				updatePlayerOverlay(player);
 			}}
 			oncontextmenu={() => {
 				// reset if deleting selected
@@ -39,19 +47,16 @@
 				items.current[item].splice(items.current[item].indexOf(value), 1);
 				if (key === 'name') {
 					// remove player too
-					players.current.splice(
-						players.current.findIndex((p) => value in p),
-						1
-					);
+					players.current.splice(i, 1);
 				}
 			}}
 			ondblclick={() => {
 				playerEdit = !playerEdit;
-				playerEditIndex = players.current.findIndex((p) => value in p);
+				playerEditIndex = i;
 			}}
 		>
 			<!-- should never be undefined -->
-			{@const player = players.current.find((p) => value in p) as ControlsPlayerInfo}
+			{@const player = players.current[i]}
 			<div class="flex flex-col gap-0.5">
 				<div class="flex gap-1">
 					{#if settings.current.enableFlags && player.flag}
@@ -71,8 +76,12 @@
 
 				<!-- edit player values -->
 				{#if playerEdit && playerEditIndex === i}
-					<div class=" bg-obs-background py-1 text-ctp-text">
+					<div class=" relative bg-obs-background py-1 text-ctp-text">
 						{#if settings.current.enableFlags}
+							<!-- svelte-ignore a11y_consider_explicit_label -->
+							<a href="https://flagicons.lipis.dev/" target="_blank" class="absolute left-4 mt-0.5"
+								><span class="icon-[mdi--question-mark]"></span></a
+							>
 							<input
 								class="input"
 								placeholder="edit flag (alpha-2 code)"
@@ -81,6 +90,7 @@
 										const value = (e.target as HTMLInputElement).value;
 										if (value.length !== 2) return;
 										players.current.at(playerEditIndex)!.flag = value;
+										updatePlayerOverlay(player);
 									}
 								}}
 							/>
@@ -88,6 +98,7 @@
 								class="button-remove"
 								onclick={() => {
 									players.current.at(playerEditIndex)!.flag = '';
+									updatePlayerOverlay(player);
 								}}>remove</button
 							>
 						{/if}
@@ -100,6 +111,7 @@
 									if (e.key === 'Enter') {
 										const value = (e.target as HTMLInputElement).value;
 										players.current.at(playerEditIndex)!.avatarURL = value;
+										updatePlayerOverlay(player);
 									}
 								}}
 							/>
@@ -107,6 +119,7 @@
 								class="button-remove"
 								onclick={() => {
 									players.current.at(playerEditIndex)!.avatarURL = '';
+									updatePlayerOverlay(player);
 								}}>remove</button
 							>
 						{/if}
@@ -119,6 +132,7 @@
 									if (e.key === 'Enter') {
 										const value = (e.target as HTMLInputElement).value;
 										players.current.at(playerEditIndex)!.tag = value;
+										updatePlayerOverlay(player);
 									}
 								}}
 							/>
@@ -126,6 +140,7 @@
 								class="button-remove"
 								onclick={() => {
 									players.current.at(playerEditIndex)!.tag = '';
+									updatePlayerOverlay(player);
 								}}>remove</button
 							>
 						{/if}
