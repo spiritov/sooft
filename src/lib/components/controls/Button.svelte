@@ -5,10 +5,11 @@
 		children: Snippet;
 		selected: boolean;
 		onclick: () => void;
+		ondblclick?: () => void;
 		oncontextmenu?: (() => void) | null;
 	};
 
-	let { children, selected, onclick, oncontextmenu = null }: Props = $props();
+	let { children, selected, onclick, ondblclick, oncontextmenu = null }: Props = $props();
 </script>
 
 <button
@@ -20,6 +21,7 @@
 			oncontextmenu();
 		}
 	}}
+	{ondblclick}
 >
 	{@render children()}
 </button>

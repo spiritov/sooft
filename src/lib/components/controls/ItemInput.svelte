@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { items, type Items } from '$lib/storage.svelte';
+	import { items, players, type Items } from '$lib/storage.svelte';
 	import { slide } from 'svelte/transition';
 
 	type Props = {
@@ -22,6 +22,9 @@
 				(e.target as HTMLInputElement).value = '';
 				if (items.current[item].includes(value)) return; // early return for dupes
 				items.current[item].push(value);
+				// if item was a player name, update player entry too
+				// NOTE: these (should) always be in matching order :)
+				players.current.push({ avatarURL: '', flag: '', tag: '' });
 			}
 		}}
 	/>
@@ -31,10 +34,4 @@
 			items.current[item] = [];
 		}}>remove all</button
 	>
-	{#if item === 'flags'}
-		<!-- svelte-ignore a11y_consider_explicit_label -->
-		<a href="https://flagicons.lipis.dev/" target="_blank"
-			><span class="icon-[mdi--question-mark]"></span></a
-		>
-	{/if}
 </div>

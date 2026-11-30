@@ -24,6 +24,13 @@ export type Player = {
 	pr: string;
 };
 
+// used to "sync" Player names to their parameters
+export type ControlsPlayerInfo = {
+	avatarURL: string;
+	tag: string;
+	flag: string;
+};
+
 export type Overlay = {
 	bestOf: number;
 	leftPlayer: Player;
@@ -89,3 +96,5 @@ export const items = new PersistentState('items', {
 	maps: [],
 	stages: defaultStages
 } as Items);
+
+export const players = new PersistentState('players', [] as Array<ControlsPlayerInfo>);
