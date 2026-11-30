@@ -41,15 +41,6 @@ font-inter
 <!-- items -->
 <Accordion title="items">
 	<ItemInput placeholder="add name" item="names" />
-	{#if settings.current.enableAvatars}
-		<ItemInput placeholder="add avatar URL" item="avatarURLs" />
-	{/if}
-	{#if settings.current.enableTags}
-		<ItemInput placeholder="add tag" item="tags" />
-	{/if}
-	{#if settings.current.enableFlags}
-		<ItemInput placeholder="add flag (alpha-2 code)" item="flags" />
-	{/if}
 	<ItemInput placeholder="add map" item="maps" />
 	<ItemInput placeholder="add stage" item="stages" />
 </Accordion>
@@ -106,6 +97,7 @@ font-inter
 	{/if}
 	<Checkbox desc="use player PRs" setting="enablePRs" />
 	<Checkbox desc="use avatars" setting="enableAvatars" />
+	<Checkbox desc="use flags" setting="enableFlags" />
 	<Checkbox desc="use tags" setting="enableTags" />
 </Accordion>
 
